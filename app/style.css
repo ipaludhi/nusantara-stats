@@ -1,0 +1,200 @@
+/* Nusantara Stats — the look.
+   Deep teal header, warm sand pages, terracotta accent: an identity of
+   its own, not borrowed from any statistics office. System fonts only,
+   so the first load stays small and nothing is fetched. */
+
+:root {
+  --teal: #0e3a3b;
+  --teal-deep: #082527;
+  --sand: #f6f1e7;
+  --paper: #fffdf7;
+  --ink: #1d2a2a;
+  --muted: #5c6b6b;
+  --accent: #c14b2a;
+  --accent-soft: #fbe9e2;
+  --line: #ddd3bd;
+  --good: #1e7d4f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--sand);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+.site-header { background: var(--teal); color: #fff; }
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.brand {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand-mark {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  text-align: center;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  margin-right: 8px;
+  font-size: 18px;
+}
+nav.main { display: flex; flex-wrap: wrap; gap: 4px 2px; }
+nav.main a {
+  color: #cfe3e2;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 15px;
+}
+nav.main a:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+nav.main a[aria-current="page"] { background: #fff; color: var(--teal); font-weight: 700; }
+
+main { padding: 28px 0 40px; }
+
+h1 { font-size: 38px; line-height: 1.15; margin: 6px 0 12px; color: var(--teal-deep); }
+h2 { font-size: 24px; line-height: 1.25; margin: 34px 0 8px; color: var(--teal-deep); }
+h3 { font-size: 19px; margin: 24px 0 6px; }
+p { margin: 0 0 14px; }
+a { color: var(--accent); }
+a:hover { color: #9a3a20; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 0 0 4px;
+}
+.lede { font-size: 20px; line-height: 1.5; color: #334444; }
+.hero { border-bottom: 3px solid var(--accent); padding-bottom: 18px; margin-bottom: 24px; }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 20px 0 8px;
+}
+.kpi {
+  display: block;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--accent);
+  border-radius: 10px;
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.kpi:hover { border-color: var(--accent); }
+.kpi-label { display: block; font-size: 14px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.kpi-value { display: block; font-size: 32px; font-weight: 800; line-height: 1.2; color: var(--teal-deep); margin: 4px 0 2px; }
+.kpi-meta { display: block; font-size: 14px; color: var(--muted); }
+.kpi-line { font-size: 19px; }
+.kpi-line strong { font-size: 26px; color: var(--teal-deep); }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 6px;
+  padding: 10px 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.controls-label { font-weight: 700; font-size: 14px; color: var(--muted); margin-right: 2px; }
+.controls button {
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--teal);
+  background: #fff;
+  color: var(--teal);
+  cursor: pointer;
+}
+.controls button:hover { background: var(--accent-soft); }
+.controls button.active { background: var(--teal); color: #fff; font-weight: 700; }
+
+.series {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px 16px;
+  margin: 22px 0;
+}
+.series h2 { margin-top: 0; }
+
+.chart { width: 100%; height: auto; display: block; margin: 8px 0 2px; }
+.chart .grid { stroke: #e6ddc8; stroke-width: 1; }
+.chart .axis { font-size: 12px; fill: var(--muted); font-family: inherit; }
+.chart .line { stroke: var(--accent); stroke-width: 2.5; }
+.chart .area { fill: var(--accent); opacity: 0.08; }
+.chart .dot { fill: var(--teal); stroke: #fff; stroke-width: 1; }
+.chart .bar { fill: var(--teal); }
+.chart-change { font-size: 14px; color: var(--muted); margin: 2px 0 0; }
+
+.note { font-size: 14px; color: var(--muted); }
+.source { font-size: 13px; color: var(--muted); }
+.source code, td code { font-size: 13px; background: #efe9d8; padding: 1px 5px; border-radius: 4px; }
+
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { background: var(--teal); color: #fff; }
+tbody tr:nth-child(even) { background: rgba(14, 58, 59, 0.04); }
+table.glance td:first-child { white-space: nowrap; }
+
+.table-toggle { margin: 14px 0 4px; }
+.table-toggle summary { cursor: pointer; font-weight: 700; color: var(--teal); }
+.table-toggle summary:hover { color: var(--accent); }
+
+.next { margin-top: 36px; border-top: 2px solid var(--line); padding-top: 6px; }
+.next ul { padding-left: 20px; }
+.next li { margin-bottom: 6px; }
+
+.site-footer {
+  background: var(--teal-deep);
+  color: #bcd3d2;
+  font-size: 14px;
+  padding: 26px 0 34px;
+}
+.site-footer a { color: #ffd9c9; }
+.site-footer p { margin: 0 0 8px; }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  h1 { font-size: 30px; }
+  h2 { font-size: 21px; }
+  .lede { font-size: 18px; }
+  .kpi-grid { grid-template-columns: 1fr; }
+  .kpi-value { font-size: 28px; }
+  .series { padding: 16px 14px 12px; }
+  table { font-size: 14px; }
+  th, td { padding: 6px 6px; }
+  .header-inner { gap: 6px 12px; }
+}
